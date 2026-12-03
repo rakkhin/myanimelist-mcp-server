@@ -32,13 +32,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+      - uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
-          versionSpec: 6.8.2
+          # Required input. Each release of this action supports a range of
+          # GitVersion releases (v5 needs >=7.0.0 <7.1.0), so follow its patch
+          # releases and change the range when Dependabot bumps the action.
+          versionSpec: 7.0.x
 
       - name: Calculate version
         id: gitversion
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
           configFilePath: GitVersion.yaml
 
